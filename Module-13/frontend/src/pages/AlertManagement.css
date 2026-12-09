@@ -1,0 +1,213 @@
+
+/* ================================================
+   SENTINELAI ALERT MANAGEMENT
+   ================================================ */
+
+.alert-table td {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.alert-selected-row {
+  background: #102629;
+}
+
+.alert-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border: 1px solid;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.alert-status.new {
+  background: #35151b;
+  border-color: #713039;
+  color: #f87171;
+}
+
+.alert-status.acknowledged {
+  background: #302411;
+  border-color: #624b20;
+  color: #fbbf24;
+}
+
+.alert-status.resolved {
+  background: #102b24;
+  border-color: #205342;
+  color: #34d399;
+}
+
+
+/* ACTION FEEDBACK */
+
+.alert-success {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  background: #102b24;
+  border: 1px solid #205342;
+  border-radius: 6px;
+  color: #34d399;
+  font-size: 12px;
+}
+
+
+/* INVESTIGATION PANEL */
+
+.alert-close {
+  margin-left: auto;
+}
+
+.alert-investigation-body {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 22px;
+}
+
+.alert-investigation-heading h2 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+.alert-investigation-heading p {
+  margin: 10px 0 0;
+  color: #94a3b8;
+  font-size: 12px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+
+/* EVIDENCE GRID */
+
+.alert-evidence-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.alert-evidence-item {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 9px;
+  padding: 16px;
+  border: 1px solid #203039;
+  border-radius: 6px;
+  background: #101820;
+}
+
+.alert-evidence-item span {
+  color: #8498a5;
+  font-size: 11px;
+}
+
+.alert-evidence-item strong {
+  color: #e2e8f0;
+  font-size: 13px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+
+/* ALERT LIFECYCLE */
+
+.alert-lifecycle {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.alert-stage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 125px;
+  padding: 14px;
+  border: 1px solid #263944;
+  border-radius: 6px;
+  background: #101820;
+  color: #526675;
+  font-size: 12px;
+}
+
+.alert-stage.reached {
+  background: #102927;
+  border-color: #24534d;
+  color: #34d399;
+}
+
+
+/* INVESTIGATION ACTIONS */
+
+.alert-investigation-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.alert-acknowledge-button,
+.alert-resolve-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 11px 17px;
+  border: 1px solid;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.alert-acknowledge-button {
+  background: #302411;
+  border-color: #806022;
+  color: #fbbf24;
+}
+
+.alert-acknowledge-button:hover:not(:disabled) {
+  background: #453411;
+}
+
+.alert-resolve-button {
+  background: #103329;
+  border-color: #267052;
+  color: #34d399;
+}
+
+.alert-resolve-button:hover:not(:disabled) {
+  background: #174b38;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1000px) {
+
+  .alert-evidence-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .alert-evidence-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .alert-investigation-body {
+    padding: 14px;
+  }
+
+}

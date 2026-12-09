@@ -1,0 +1,702 @@
+
+@import "tailwindcss";
+
+/* ================================================
+   SENTINELAI 2.0 — ENTERPRISE DESIGN SYSTEM
+   ================================================ */
+
+:root {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+
+  color: #e2e8f0;
+  background: #06090d;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+
+  --background: #06090d;
+  --surface: #0c1218;
+  --surface-raised: #111a22;
+  --surface-hover: #15232c;
+
+  --border: #1d2b34;
+  --border-active: #245457;
+
+  --primary: #00d9d0;
+  --primary-muted: #0d3436;
+
+  --text-primary: #e2e8f0;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  --critical: #ef4444;
+  --high: #f97316;
+  --medium: #f59e0b;
+  --low: #38bdf8;
+  --success: #10b981;
+
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 360px;
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: #00d9d033;
+  color: #ffffff;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #263944;
+  border-radius: 6px;
+}
+
+/* Application shell */
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 248px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  transition: width 180ms ease;
+}
+
+.sidebar.collapsed {
+  width: 76px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 25px 20px;
+  min-height: 88px;
+}
+
+.brand-icon {
+  flex-shrink: 0;
+  color: var(--primary);
+}
+
+.brand-name {
+  font-size: 19px;
+  font-weight: 750;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.brand-name span {
+  color: var(--primary);
+}
+
+.brand-caption {
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 1.2px;
+  margin-top: 4px;
+}
+
+.navigation {
+  flex: 1;
+  overflow-y: auto;
+  padding: 15px 12px;
+}
+
+.nav-heading {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  color: var(--text-muted);
+  padding: 12px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  margin-bottom: 5px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  white-space: nowrap;
+  transition: background 150ms ease, color 150ms ease;
+}
+
+.nav-item svg {
+  flex-shrink: 0;
+}
+
+.nav-item:hover {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+
+.nav-item.active {
+  background: var(--primary-muted);
+  border-color: var(--border-active);
+  color: var(--primary);
+}
+
+.sidebar.collapsed .nav-item {
+  justify-content: center;
+  padding: 13px 0;
+}
+
+.sidebar-footer {
+  padding: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.sidebar-footer button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px;
+  color: var(--text-secondary);
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.sidebar-footer button:hover {
+  color: var(--primary);
+}
+
+.main-workspace {
+  flex: 1;
+  min-width: 0;
+}
+
+.topbar {
+  min-height: 65px;
+  padding: 15px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.breadcrumb {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.environment-label {
+  font-size: 11px;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  background: var(--surface-raised);
+  border-radius: 5px;
+  padding: 7px 11px;
+  white-space: nowrap;
+}
+
+.workspace-content {
+  padding: 28px;
+}
+
+.page-heading h1 {
+  margin: 0;
+  font-size: 27px;
+  font-weight: 650;
+  letter-spacing: -0.6px;
+}
+
+.page-heading p {
+  margin-top: 8px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.section-label {
+  color: var(--primary);
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.panel-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 26px;
+}
+
+.security-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 22px;
+}
+
+.security-panel h2 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 16px 0 8px;
+}
+
+.security-panel p {
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.panel-status {
+  display: inline-block;
+  margin-top: 16px;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+@media (max-width: 1000px) {
+  .panel-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .sidebar {
+    width: 76px;
+  }
+
+  .sidebar .brand-text,
+  .sidebar .nav-label,
+  .sidebar .nav-heading,
+  .sidebar .collapse-label {
+    display: none;
+  }
+
+  .sidebar .nav-item {
+    justify-content: center;
+  }
+
+  .workspace-content {
+    padding: 16px;
+  }
+
+  .topbar {
+    padding: 12px 16px;
+    flex-wrap: wrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+
+/* ================================================
+   SENTINELAI CINEMATIC THREAT GLOBE
+   ================================================ */
+
+.cinematic-globe-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin-top: 24px;
+  overflow: hidden;
+  border: 1px solid #203039;
+  border-radius: 10px;
+  background: #05090c;
+}
+
+.cinematic-globe-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  background: #0b1319;
+  border-bottom: 1px solid #1c2b33;
+}
+
+.cinematic-globe-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #00d9d0;
+}
+
+.cinematic-globe-title h2 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #e2e8f0;
+  letter-spacing: 0.2px;
+}
+
+.cinematic-globe-title p {
+  margin: 4px 0 0;
+  color: #718694;
+  font-size: 11px;
+}
+
+.globe-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.simulation-tag {
+  color: #4bd7c7;
+  background: #0d2625;
+  border: 1px solid #1d4946;
+  border-radius: 4px;
+  padding: 5px 8px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.3px;
+}
+
+.globe-control {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: #91a6b0;
+  border: 1px solid #24343e;
+  border-radius: 5px;
+  background: #101b22;
+  transition: 150ms ease;
+}
+
+.globe-control:hover {
+  color: #00d9d0;
+  border-color: #27615f;
+  background: #102a2b;
+}
+
+.cinematic-globe-canvas {
+  width: 100%;
+  height: clamp(360px, 60vh, 660px);
+  position: relative;
+  overflow: hidden;
+
+  background-color: #030709;
+
+  background-image:
+    radial-gradient(
+      ellipse at center,
+      #09262755,
+      transparent 65%
+    ),
+    radial-gradient(
+      1px 1px at 27px 41px,
+      #839da155 99%,
+      transparent
+    ),
+    radial-gradient(
+      1px 1px at 96px 117px,
+      #65a0ad44 99%,
+      transparent
+    ),
+    radial-gradient(
+      1px 1px at 173px 67px,
+      #d1e7ed44 99%,
+      transparent
+    );
+
+  background-size:
+    100% 100%,
+    191px 173px,
+    243px 219px,
+    327px 287px;
+}
+
+.cinematic-globe-canvas canvas {
+  display: block;
+  outline: none;
+}
+
+.globe-coordinate-label {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  pointer-events: none;
+  color: #70a7ad;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  font-family: "JetBrains Mono", Consolas, monospace;
+}
+
+.globe-coordinate-label span {
+  display: block;
+  color: #435d68;
+  font-size: 9px;
+  margin-top: 6px;
+}
+
+.cinematic-globe-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 20px;
+  background: #0b1319;
+  border-top: 1px solid #1c2b33;
+  font-size: 11px;
+  color: #7f949f;
+}
+
+.globe-telemetry {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.globe-telemetry > div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.globe-telemetry strong {
+  color: #d4e3e9;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-weight: 500;
+}
+
+.globe-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #00d9d0;
+  box-shadow: 0 0 8px #00d9d077;
+}
+
+.globe-interaction-hint {
+  color: #617987;
+}
+
+.cinematic-globe-panel:fullscreen {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+}
+
+.cinematic-globe-panel:fullscreen
+.cinematic-globe-canvas {
+  flex: 1;
+  min-height: 0;
+}
+
+@media (max-width: 720px) {
+
+  .cinematic-globe-header {
+    flex-wrap: wrap;
+  }
+
+  .cinematic-globe-canvas {
+    height: 380px;
+  }
+
+  .globe-coordinate-label {
+    display: none;
+  }
+
+}
+
+/* ================================================
+   SENTINELAI GLOBE VISUALIZATION MODES
+   ================================================ */
+
+.globe-mode-selector {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid #24343e;
+  border-radius: 6px;
+  background: #070d12;
+}
+
+.mode-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 7px 11px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: #8299a7;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: 150ms ease;
+}
+
+.mode-button:hover {
+  color: #dce9ef;
+  background: #15212b;
+}
+
+.mode-button.selected {
+  background: #103332;
+  border-color: #235b58;
+  color: #55e2d6;
+}
+
+
+/* Digital Radar color overrides */
+
+.radar-mode {
+  border-color: #202c4c;
+}
+
+.radar-mode .cinematic-globe-header {
+  background: #090e1b;
+  border-color: #202943;
+}
+
+.radar-mode .cinematic-globe-title {
+  color: #7494ff;
+}
+
+.radar-mode .mode-button.selected {
+  background: #172447;
+  border-color: #304d99;
+  color: #a0b7ff;
+}
+
+.radar-mode .simulation-tag {
+  background: #121d38;
+  border-color: #2b4078;
+  color: #8caaff;
+}
+
+.radar-mode .cinematic-globe-canvas {
+  background-color: #02040a;
+
+  background-image:
+    radial-gradient(
+      ellipse at center,
+      #12275c30,
+      transparent 65%
+    ),
+    radial-gradient(
+      1px 1px at 27px 41px,
+      #829cff44 99%,
+      transparent
+    ),
+    radial-gradient(
+      1px 1px at 96px 117px,
+      #9bb8ff33 99%,
+      transparent
+    );
+
+  background-size:
+    100% 100%,
+    191px 173px,
+    243px 219px;
+}
+
+.radar-mode .cinematic-globe-footer {
+  background: #090e1b;
+  border-color: #202943;
+}
+
+.radar-mode .globe-status-dot {
+  background: #658aff;
+  box-shadow: 0 0 10px #4169ff88;
+}
+
+.radar-mode .globe-coordinate-label {
+  color: #8ba2df;
+}
+
+.radar-mode .globe-control:hover {
+  color: #8caaff;
+  background: #172447;
+  border-color: #304d99;
+}
+
+@media (max-width: 1000px) {
+  .globe-toolbar {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 720px) {
+  .mode-button {
+    padding: 6px 8px;
+    font-size: 10px;
+  }
+}

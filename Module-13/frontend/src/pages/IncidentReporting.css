@@ -1,0 +1,294 @@
+
+/* ================================================
+   SENTINELAI AI INCIDENT REPORTING
+   ================================================ */
+
+.report-selection-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.report-filter-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.report-filter-grid select,
+.report-alert-select {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #293b46;
+  border-radius: 6px;
+  background: #101820;
+  color: #dce7ee;
+  font-size: 12px;
+}
+
+.report-selection-grid label {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.report-selection-grid
+.detection-classification-summary strong {
+  max-width: 60%;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+
+/* GENERATION STATE */
+
+.report-generating {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  min-height: 300px;
+  padding: 28px;
+  text-align: center;
+  color: #00d9d0;
+}
+
+.report-generating h2 {
+  font-size: 19px;
+  color: #e2e8f0;
+}
+
+.report-generating p {
+  max-width: 500px;
+  color: #94a3b8;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.report-generating span {
+  color: #718494;
+  font-size: 11px;
+}
+
+
+/* GENERATED REPORT */
+
+.report-body {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 24px;
+}
+
+.report-review-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid #624b20;
+  border-radius: 7px;
+  background: #302411;
+  color: #fbbf24;
+}
+
+.report-review-warning svg {
+  flex-shrink: 0;
+}
+
+.report-review-warning strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.report-review-warning p {
+  margin: 6px 0 0;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #d4b573;
+}
+
+.report-metadata {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  color: #8498a5;
+  font-family: Consolas, monospace;
+  font-size: 11px;
+}
+
+
+/* AUTHORITATIVE EVIDENCE */
+
+.report-evidence {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid #24534d;
+  border-radius: 8px;
+  background: #0b1b1d;
+}
+
+.report-evidence h2,
+.report-performance h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: #00d9d0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+
+/* AI ANALYSIS */
+
+.report-analysis-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 0;
+  border-bottom: 1px solid #263944;
+  color: #a78bfa;
+}
+
+.report-analysis-heading span {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+.report-analysis-heading h2 {
+  margin: 7px 0 0;
+  color: #e2e8f0;
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.report-section {
+  padding: 18px;
+  background: #101820;
+  border: 1px solid #203039;
+  border-radius: 7px;
+}
+
+.report-section h3 {
+  margin: 0 0 12px;
+  color: #dce7ee;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.report-section p,
+.report-section li {
+  color: #a8bac6;
+  font-size: 13px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.report-section p {
+  margin: 0;
+}
+
+.report-section ol {
+  margin: 0;
+  padding-left: 22px;
+  list-style: decimal;
+}
+
+.report-section li {
+  padding-left: 5px;
+  margin-bottom: 10px;
+}
+
+.report-section li:last-child {
+  margin-bottom: 0;
+}
+
+.report-section li::marker {
+  color: #00d9d0;
+}
+
+
+/* PERFORMANCE METRICS */
+
+.report-performance {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  background: #0c151c;
+  border: 1px solid #203039;
+  border-radius: 8px;
+}
+
+.report-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.report-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  background: #101820;
+  border: 1px solid #263944;
+  border-radius: 6px;
+}
+
+.report-metric span {
+  color: #8498a5;
+  font-size: 11px;
+}
+
+.report-metric strong {
+  color: #00d9d0;
+  font-family: Consolas, monospace;
+  font-size: 17px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.report-export-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 1px solid #203039;
+}
+
+.report-export-actions button {
+  padding: 12px 18px;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1100px) {
+
+  .report-selection-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .report-metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .report-body {
+    padding: 14px;
+  }
+
+  .report-metrics-grid,
+  .report-filter-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+}

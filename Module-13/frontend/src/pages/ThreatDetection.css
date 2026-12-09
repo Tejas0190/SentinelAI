@@ -1,0 +1,366 @@
+
+/* ================================================
+   SENTINELAI THREAT DETECTION WORKSPACE
+   ================================================ */
+
+.detection-workspace {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.detection-main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 18px;
+}
+
+.detection-panel {
+  min-width: 0;
+  overflow: hidden;
+  background: #0b1218;
+  border: 1px solid #203039;
+  border-radius: 8px;
+}
+
+.detection-panel-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 20px;
+  border-bottom: 1px solid #203039;
+  color: #00d9d0;
+}
+
+.detection-panel-header h2 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #dce7ee;
+}
+
+.detection-panel-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+}
+
+
+/* FILE UPLOAD */
+
+.detection-file-input {
+  display: none;
+}
+
+.detection-upload-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 220px;
+  padding: 26px;
+  text-align: center;
+  background: #081318;
+  border: 1px dashed #30515b;
+  border-radius: 8px;
+  color: #00d9d0;
+  transition: 150ms ease;
+}
+
+.detection-upload-zone:hover:not(:disabled) {
+  background: #0d2025;
+  border-color: #00d9d0;
+}
+
+.detection-upload-zone strong {
+  color: #dce7ee;
+  font-size: 15px;
+}
+
+.detection-upload-zone span {
+  color: #8498a5;
+  font-size: 12px;
+}
+
+.detection-upload-zone small {
+  color: #64748b;
+  font-size: 10px;
+}
+
+.detection-selected-file {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  background: #102522;
+  border: 1px solid #21433d;
+  border-radius: 6px;
+  color: #10b981;
+}
+
+.detection-selected-file div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.detection-selected-file strong {
+  color: #dce7ee;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.detection-selected-file span {
+  color: #8498a5;
+  font-size: 11px;
+}
+
+
+/* INPUT REQUIREMENTS */
+
+.detection-requirements {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background: #101820;
+  border: 1px solid #203039;
+  border-radius: 6px;
+}
+
+.detection-requirements h3 {
+  margin: 0 0 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #dce7ee;
+}
+
+.detection-requirements > div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.detection-requirements svg {
+  flex-shrink: 0;
+  color: #00d9d0;
+}
+
+
+/* DETECTION BUTTON */
+
+.detection-run-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid #00d9d0;
+  border-radius: 6px;
+  color: #041211;
+  background: #00c5bc;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.detection-run-button:hover:not(:disabled) {
+  background: #40e0d7;
+}
+
+.detection-note {
+  margin: 0;
+  text-align: center;
+  color: #718494;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+
+/* DETECTION EMPTY STATE */
+
+.detection-empty {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  min-height: 350px;
+  padding: 24px;
+  text-align: center;
+  color: #64748b;
+}
+
+.detection-empty strong {
+  color: #a8bac6;
+  font-size: 14px;
+}
+
+.detection-empty span {
+  color: #718494;
+  font-size: 12px;
+}
+
+
+/* PREDICTION CLASSIFICATION */
+
+.detection-verdict {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid;
+  border-radius: 7px;
+}
+
+.detection-verdict.attack {
+  background: #35151b;
+  border-color: #713039;
+  color: #ef4444;
+}
+
+.detection-verdict.normal {
+  background: #102b24;
+  border-color: #205342;
+  color: #10b981;
+}
+
+.detection-verdict div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.detection-verdict strong {
+  font-size: 23px;
+  font-weight: 650;
+}
+
+.detection-verdict span {
+  font-size: 11px;
+}
+
+.detection-classification-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #1c2b33;
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.detection-classification-summary strong {
+  color: #e2e8f0;
+  font-family: Consolas, monospace;
+  font-weight: 500;
+}
+
+
+/* PREDICTION TABLE */
+
+.detection-table-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.detection-table-actions select {
+  padding: 8px 12px;
+  background: #101820;
+  border: 1px solid #293b46;
+  border-radius: 5px;
+  color: #a8bac6;
+  font-size: 11px;
+}
+
+.detection-table td {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.detection-result-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 20px;
+  color: #10b981;
+  font-size: 11px;
+}
+
+
+/* DETECTION ENGINE INFORMATION */
+
+.detection-engine-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 24px;
+  gap: 20px;
+}
+
+.detection-engine-grid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.detection-engine-grid span {
+  color: #718494;
+  font-size: 11px;
+}
+
+.detection-engine-grid strong {
+  color: #dce7ee;
+  font-size: 15px;
+  font-weight: 550;
+}
+
+.detection-model-notice {
+  margin: 0;
+  padding: 14px 20px;
+  border-top: 1px solid #203039;
+  color: #8498a5;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1100px) {
+
+  .detection-main-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .detection-engine-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+@media (max-width: 700px) {
+
+  .detection-panel-header {
+    flex-wrap: wrap;
+  }
+
+  .detection-table-actions {
+    margin-left: 0;
+  }
+
+  .detection-panel-body {
+    padding: 14px;
+  }
+
+}

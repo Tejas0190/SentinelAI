@@ -1,0 +1,87 @@
+# ==============================================
+# SENTINELAI - GITIGNORE
+# ==============================================
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Node.js
+node_modules/
+dist/
+build/
+*.tsbuildinfo
+.vite/
+coverage/
+
+# Credentials and secrets
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+credentials.json
+secrets.json
+secrets.toml
+
+# Databases
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+
+# Machine learning datasets
+dataset/
+datasets/
+*.csv
+*.parquet
+*.pcap
+*.pcapng
+
+# Trained model binaries
+*.pkl
+*.joblib
+*.onnx
+*.pt
+*.h5
+*.safetensors
+*.gguf
+
+# Generated outputs
+reports/
+results/
+outputs/
+.runtime/
+*.log
+
+# Course materials
+instructor/
+student-pack/
+*.docx
+*.pptx
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Operating system
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Temporary and backup files
+*.tmp
+*.bak
+*.zip
+*.7z
+

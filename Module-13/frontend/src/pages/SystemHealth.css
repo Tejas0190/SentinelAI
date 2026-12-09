@@ -1,0 +1,209 @@
+
+/* ================================================
+   SENTINELAI SYSTEM HEALTH
+   ================================================ */
+
+.system-overview {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 25px;
+  background: #0c151c;
+  border: 1px solid #263944;
+  border-radius: 8px;
+  color: #00d9d0;
+}
+
+.system-overview > div > span {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.system-overview h2 {
+  margin: 8px 0;
+  font-size: 23px;
+  font-weight: 600;
+}
+
+.system-overview p {
+  color: #718494;
+  font-size: 11px;
+}
+
+.system-uptime {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-left: auto;
+  padding: 15px 20px;
+  background: #101820;
+  border: 1px solid #263944;
+  border-radius: 6px;
+}
+
+.system-uptime strong {
+  font-family: Consolas, monospace;
+  font-size: 21px;
+  color: #e2e8f0;
+}
+
+
+/* SERVICE DIAGNOSTICS */
+
+.system-services {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  padding: 20px;
+}
+
+.system-service {
+  min-width: 0;
+  padding: 19px;
+  background: #101820;
+  border: 1px solid #263944;
+  border-radius: 7px;
+}
+
+.system-service-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: #00d9d0;
+}
+
+.system-service-heading h3 {
+  margin: 0;
+  color: #e2e8f0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.system-state {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: auto;
+  font-size: 10px;
+  text-transform: capitalize;
+}
+
+.system-state > span {
+  height: 7px;
+  width: 7px;
+  border-radius: 50%;
+}
+
+.system-service p {
+  min-height: 40px;
+  margin: 16px 0;
+  color: #94a3b8;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.system-latency {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid #263944;
+  color: #718494;
+  font-size: 11px;
+}
+
+.system-latency strong {
+  color: #dce7ee;
+  font-family: Consolas, monospace;
+  font-weight: 500;
+}
+
+
+/* SECURITY CONFIGURATION */
+
+.system-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 20px;
+}
+
+.system-control {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid #203039;
+  border-radius: 6px;
+  background: #101820;
+  color: #00d9d0;
+}
+
+.system-control svg {
+  flex-shrink: 0;
+}
+
+.system-control > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.system-control strong {
+  color: #dce7ee;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.system-control span {
+  color: #8498a5;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.system-control small {
+  margin-left: auto;
+  font-size: 10px;
+  color: #00d9d0;
+}
+
+.system-limitations {
+  padding: 20px;
+}
+
+.system-limitations p {
+  margin: 0 0 12px;
+  color: #94a3b8;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.system-limitations p:last-child {
+  margin-bottom: 0;
+}
+
+
+@media (max-width: 1100px) {
+
+  .system-services,
+  .system-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .system-uptime {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .system-overview {
+    padding: 16px;
+  }
+
+}
